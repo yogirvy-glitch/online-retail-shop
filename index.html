@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ramesh Store – Daily Need Hub</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sky:#e8f4fd;--sky2:#cce9f9;--blue:#2196f3;--blue2:#1565c0;--accent:#0288d1;
+  --soft:#f0f8ff;--white:#ffffff;--dark:#0d1b2a;--mid:#334e68;--light:#627d98;
+  --shadow:0 4px 24px rgba(33,150,243,.13);--radius:16px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--soft);color:var(--dark);min-height:100vh;}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:999;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 5vw;height:64px;
+  background:rgba(255,255,255,.85);backdrop-filter:blur(14px);
+  box-shadow:0 2px 18px rgba(33,150,243,.1);
+}
+.nav-logo{font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--blue2);cursor:pointer;}
+.nav-links{display:flex;gap:2rem;list-style:none;}
+.nav-links a{text-decoration:none;color:var(--mid);font-weight:500;font-size:.95rem;position:relative;padding-bottom:3px;transition:color .2s;cursor:pointer;}
+.nav-links a::after{content:'';position:absolute;bottom:0;left:0;width:0;height:2px;background:var(--blue);border-radius:2px;transition:width .25s;}
+.nav-links a:hover{color:var(--blue);}
+.nav-links a:hover::after{width:100%;}
+.nav-right{display:flex;align-items:center;gap:.8rem;}
+#cart-btn{
+  background:var(--blue);color:#fff;border:none;padding:.45rem 1.1rem;border-radius:50px;
+  font-family:'DM Sans',sans-serif;font-size:.9rem;font-weight:600;cursor:pointer;
+  display:flex;align-items:center;gap:.5rem;transition:background .2s,transform .15s;
+}
+#cart-btn:hover{background:var(--blue2);transform:translateY(-1px);}
+#cart-count{background:#fff;color:var(--blue2);border-radius:50%;width:20px;height:20px;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:700;}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px;}
+.hamburger span{display:block;width:24px;height:2px;background:var(--mid);border-radius:2px;}
+
+/* HERO */
+#hero{
+  min-height:100vh;
+  background:linear-gradient(135deg,#e3f2fd 0%,#bbdefb 40%,#90caf9 70%,#64b5f6 100%);
+  display:flex;align-items:center;justify-content:center;text-align:center;
+  position:relative;overflow:hidden;padding:80px 20px 40px;
+}
+#hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 20% 80%,rgba(33,150,243,.18) 0%,transparent 70%),radial-gradient(ellipse 50% 40% at 80% 20%,rgba(100,181,246,.22) 0%,transparent 70%);}
+.hf{position:absolute;border-radius:50%;opacity:.16;animation:float 6s ease-in-out infinite;}
+.hf:nth-child(1){width:300px;height:300px;background:var(--blue);top:-60px;right:-60px;animation-delay:0s;}
+.hf:nth-child(2){width:200px;height:200px;background:#0288d1;bottom:60px;left:-40px;animation-delay:2s;}
+.hf:nth-child(3){width:130px;height:130px;background:#1565c0;top:45%;right:6%;animation-delay:4s;}
+@keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-20px);}}
+.hero-content{position:relative;z-index:1;}
+.hero-tag{display:inline-block;background:rgba(33,150,243,.12);border:1px solid rgba(33,150,243,.3);color:var(--blue2);padding:.3rem 1rem;border-radius:50px;font-size:.78rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin-bottom:1.4rem;animation:fadeUp .7s ease both;}
+.hero-title{font-family:'Playfair Display',serif;font-size:clamp(2.8rem,7vw,5.5rem);font-weight:900;line-height:1.06;color:var(--dark);animation:fadeUp .7s .12s ease both;}
+.hero-title span{color:var(--blue);}
+.hero-sub{font-size:clamp(1rem,2.3vw,1.4rem);color:var(--mid);font-weight:300;letter-spacing:.05em;margin:1rem 0 2.5rem;animation:fadeUp .7s .22s ease both;}
+.hero-sub strong{font-weight:600;color:var(--accent);}
+.btn-shop{display:inline-flex;align-items:center;gap:.7rem;background:linear-gradient(135deg,var(--blue) 0%,var(--blue2) 100%);color:#fff;padding:1rem 2.4rem;border-radius:50px;font-size:1.05rem;font-weight:700;box-shadow:0 8px 28px rgba(33,150,243,.38);transition:transform .2s,box-shadow .2s;animation:fadeUp .7s .32s ease both;border:none;cursor:pointer;}
+.btn-shop:hover{transform:translateY(-3px);box-shadow:0 14px 36px rgba(33,150,243,.45);}
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px);}to{opacity:1;transform:translateY(0);}}
+
+/* SECTION HEADER */
+.section-header{text-align:center;margin-bottom:3rem;}
+.section-header h2{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,4vw,2.6rem);font-weight:700;color:var(--dark);}
+.section-header p{color:var(--light);margin-top:.5rem;}
+.section-divider{width:60px;height:3px;background:linear-gradient(90deg,var(--blue),var(--accent));border-radius:2px;margin:.8rem auto 0;}
+
+/* SEARCH */
+#search-section{background:var(--white);padding:1.5rem 5vw;display:none;border-bottom:1px solid var(--sky2);}
+.search-wrap{display:flex;gap:.8rem;max-width:640px;margin:0 auto;}
+#search-input{flex:1;border:2px solid var(--sky2);border-radius:50px;padding:.65rem 1.4rem;font-family:'DM Sans',sans-serif;font-size:.95rem;color:var(--dark);outline:none;transition:border .2s;background:var(--soft);}
+#search-input:focus{border-color:var(--blue);}
+.btn-search{background:var(--blue);color:#fff;border:none;border-radius:50px;padding:.65rem 1.5rem;font-family:'DM Sans',sans-serif;font-weight:600;cursor:pointer;transition:background .2s;}
+.btn-search:hover{background:var(--blue2);}
+
+/* CATEGORIES */
+#products{padding:5rem 5vw;background:var(--soft);}
+.category-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2rem;}
+.cat-card{background:var(--white);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);cursor:pointer;transition:transform .25s,box-shadow .25s;position:relative;}
+.cat-card:hover{transform:translateY(-8px);box-shadow:0 16px 40px rgba(33,150,243,.2);}
+.cat-img{height:170px;display:flex;align-items:center;justify-content:center;font-size:4.5rem;}
+.cat-grocery{background:linear-gradient(135deg,#e8f5e9,#c8e6c9);}
+.cat-snacks{background:linear-gradient(135deg,#fff3e0,#ffe0b2);}
+.cat-stationery{background:linear-gradient(135deg,#e3f2fd,#bbdefb);}
+.cat-fancy{background:linear-gradient(135deg,#fce4ec,#f8bbd0);}
+.cat-body{padding:1.3rem;}
+.cat-body h3{font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--dark);}
+.cat-body p{color:var(--light);font-size:.85rem;margin-top:.3rem;}
+.cat-arrow{margin-top:.9rem;display:inline-flex;align-items:center;gap:.4rem;color:var(--blue);font-weight:600;font-size:.88rem;}
+.cat-badge{position:absolute;top:12px;right:12px;background:var(--blue);color:#fff;border-radius:50px;font-size:.72rem;font-weight:700;padding:.2rem .7rem;}
+
+/* PRODUCT LIST */
+#product-list{display:none;padding:4rem 5vw;background:var(--soft);min-height:60vh;}
+.list-header{display:flex;align-items:center;flex-wrap:wrap;gap:1rem;margin-bottom:1.5rem;}
+.back-btn{display:inline-flex;align-items:center;gap:.5rem;background:var(--white);border:2px solid var(--sky2);color:var(--mid);padding:.5rem 1.2rem;border-radius:50px;font-family:'DM Sans',sans-serif;font-weight:600;cursor:pointer;transition:all .2s;}
+.back-btn:hover{border-color:var(--blue);color:var(--blue);}
+#list-title{font-family:'Playfair Display',serif;font-size:1.4rem;margin-right:auto;}
+.filter-wrap{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.5rem;width:100%;}
+.filter-btn{background:var(--white);border:1.5px solid var(--sky2);color:var(--mid);padding:.35rem .9rem;border-radius:50px;font-family:'DM Sans',sans-serif;font-size:.8rem;font-weight:500;cursor:pointer;transition:all .2s;}
+.filter-btn.active,.filter-btn:hover{background:var(--blue);border-color:var(--blue);color:#fff;}
+.products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:1rem;}
+.prod-card{background:var(--white);border-radius:12px;padding:1.1rem;box-shadow:0 2px 10px rgba(33,150,243,.08);transition:transform .2s,box-shadow .2s;display:flex;flex-direction:column;gap:.45rem;}
+.prod-card:hover{transform:translateY(-4px);box-shadow:0 8px 24px rgba(33,150,243,.16);}
+.prod-name{font-weight:600;font-size:.88rem;color:var(--dark);line-height:1.35;}
+.prod-sub{font-size:.76rem;color:var(--light);}
+.prod-price{font-size:1.05rem;font-weight:700;color:var(--blue2);}
+.prod-stock{font-size:.76rem;font-weight:600;border-radius:50px;padding:.16rem .65rem;display:inline-block;}
+.in-stock{background:#e8f5e9;color:#2e7d32;}
+.few-left{background:#fff3e0;color:#e65100;}
+.sold-out{background:#fce4ec;color:#c62828;}
+.add-cart-btn{margin-top:auto;background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;border:none;border-radius:8px;padding:.5rem;font-family:'DM Sans',sans-serif;font-size:.83rem;font-weight:600;cursor:pointer;transition:opacity .2s,transform .15s;}
+.add-cart-btn:hover:not(:disabled){opacity:.85;transform:scale(1.02);}
+.add-cart-btn:disabled{background:#ccc;cursor:not-allowed;}
+
+/* CART SIDEBAR */
+#cart-sidebar{position:fixed;right:0;top:0;bottom:0;width:370px;max-width:100vw;background:var(--white);box-shadow:-8px 0 40px rgba(0,0,0,.15);z-index:1200;display:flex;flex-direction:column;transform:translateX(110%);transition:transform .32s cubic-bezier(.4,0,.2,1);}
+#cart-sidebar.open{transform:translateX(0);}
+.cart-head{padding:1.4rem;border-bottom:1.5px solid var(--sky2);display:flex;align-items:center;justify-content:space-between;}
+.cart-head h3{font-family:'Playfair Display',serif;font-size:1.25rem;}
+.close-btn{background:none;border:none;font-size:1.4rem;cursor:pointer;color:var(--mid);}
+.cart-items{flex:1;overflow-y:auto;padding:1rem;}
+.cart-item{display:flex;gap:.8rem;padding:.8rem 0;border-bottom:1px solid var(--sky);}
+.cart-item-info{flex:1;}
+.cart-item-name{font-size:.85rem;font-weight:600;color:var(--dark);}
+.cart-item-price{font-size:.8rem;color:var(--blue2);font-weight:700;margin-top:.15rem;}
+.qty-ctrl{display:flex;align-items:center;gap:.4rem;margin-top:.35rem;}
+.qty-btn{width:26px;height:26px;border-radius:6px;border:1.5px solid var(--sky2);background:var(--soft);cursor:pointer;font-size:.95rem;font-weight:700;color:var(--mid);display:flex;align-items:center;justify-content:center;transition:all .15s;}
+.qty-btn:hover{border-color:var(--blue);color:var(--blue);}
+.qty-val{font-size:.88rem;font-weight:600;min-width:18px;text-align:center;}
+.remove-item{background:none;border:none;cursor:pointer;color:#e57373;font-size:1.1rem;align-self:flex-start;padding:.2rem;}
+.cart-footer{padding:1.1rem;border-top:1.5px solid var(--sky2);}
+.cart-total{display:flex;justify-content:space-between;font-weight:700;font-size:1rem;margin-bottom:.9rem;}
+.checkout-btn{width:100%;background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;border:none;border-radius:10px;padding:.8rem;font-family:'DM Sans',sans-serif;font-size:.95rem;font-weight:700;cursor:pointer;transition:opacity .2s;}
+.checkout-btn:hover{opacity:.88;}
+.empty-cart{text-align:center;color:var(--light);padding:3rem 1rem;font-size:.9rem;}
+
+/* OVERLAY */
+#overlay{position:fixed;inset:0;background:rgba(13,27,42,.45);z-index:1100;display:none;backdrop-filter:blur(3px);}
+#overlay.show{display:block;}
+
+/* MODAL */
+.modal{position:fixed;inset:0;z-index:1300;display:flex;align-items:center;justify-content:center;padding:20px;visibility:hidden;opacity:0;transition:all .3s;}
+.modal.show{visibility:visible;opacity:1;}
+.modal-box{background:var(--white);border-radius:20px;padding:2.2rem;max-width:500px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.18);transform:scale(.94) translateY(20px);transition:transform .3s;max-height:90vh;overflow-y:auto;}
+.modal.show .modal-box{transform:scale(1) translateY(0);}
+.modal-title{font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--dark);margin-bottom:1.3rem;}
+.form-group{margin-bottom:1rem;}
+.form-group label{display:block;font-size:.82rem;font-weight:600;color:var(--mid);margin-bottom:.35rem;}
+.form-group input,.form-group textarea{width:100%;border:2px solid var(--sky2);border-radius:10px;padding:.6rem 1rem;font-family:'DM Sans',sans-serif;font-size:.93rem;color:var(--dark);outline:none;transition:border .2s;background:var(--soft);}
+.form-group input:focus,.form-group textarea:focus{border-color:var(--blue);}
+.payment-opts{display:flex;gap:.7rem;margin-top:.4rem;}
+.pay-opt{flex:1;border:2px solid var(--sky2);border-radius:10px;padding:.75rem;text-align:center;cursor:pointer;transition:all .2s;font-size:.85rem;font-weight:600;color:var(--mid);}
+.pay-opt.selected{border-color:var(--blue);background:rgba(33,150,243,.07);color:var(--blue2);}
+.modal-actions{display:flex;gap:.7rem;margin-top:1.3rem;}
+.btn-primary{flex:1;background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;border:none;border-radius:10px;padding:.7rem;font-family:'DM Sans',sans-serif;font-size:.93rem;font-weight:700;cursor:pointer;transition:opacity .2s;}
+.btn-primary:hover{opacity:.88;}
+.btn-secondary{flex:1;background:var(--soft);border:2px solid var(--sky2);color:var(--mid);border-radius:10px;padding:.7rem;font-family:'DM Sans',sans-serif;font-size:.93rem;font-weight:600;cursor:pointer;transition:all .2s;}
+.btn-secondary:hover{border-color:var(--blue);color:var(--blue);}
+
+/* SUCCESS / FEEDBACK */
+.success-icon{font-size:3.5rem;text-align:center;margin-bottom:.8rem;}
+.stars{display:flex;gap:.4rem;justify-content:center;margin:.8rem 0;}
+.star{font-size:1.8rem;cursor:pointer;color:#d1d5db;transition:color .15s;}
+.star.active,.star:hover~.star{color:#d1d5db;}
+.star.active{color:#fbbf24;}
+
+/* EMAIL POPUP */
+#email-popup{position:fixed;bottom:2rem;right:2rem;z-index:1400;background:var(--white);border-radius:14px;padding:1.1rem 1.4rem;box-shadow:0 8px 32px rgba(0,0,0,.18);border-left:4px solid var(--blue);max-width:310px;transform:translateX(130%);transition:transform .4s cubic-bezier(.4,0,.2,1);}
+#email-popup.show{transform:translateX(0);}
+#email-popup h4{font-size:.88rem;color:var(--dark);font-weight:700;margin-bottom:.3rem;}
+#email-popup p{font-size:.78rem;color:var(--mid);line-height:1.55;}
+
+/* CONTACT */
+#contact{padding:5rem 5vw;background:linear-gradient(135deg,#e3f2fd,#f0f8ff);}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;max-width:860px;margin:0 auto;}
+.contact-info h3{font-family:'Playfair Display',serif;font-size:1.3rem;margin-bottom:.8rem;}
+.contact-info p{color:var(--mid);line-height:1.9;font-size:.92rem;}
+
+/* FOOTER */
+footer{background:var(--dark);color:rgba(255,255,255,.6);text-align:center;padding:1.4rem;font-size:.83rem;}
+footer strong{color:#fff;}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .6s ease,transform .6s ease;}
+.reveal.visible{opacity:1;transform:none;}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .nav-links{display:none;}
+  .hamburger{display:flex;}
+  nav.menu-open .nav-links{display:flex;flex-direction:column;position:absolute;top:64px;left:0;right:0;background:rgba(255,255,255,.97);padding:1.2rem 5vw;gap:1rem;box-shadow:0 8px 20px rgba(0,0,0,.1);z-index:998;}
+  .contact-grid{grid-template-columns:1fr;}
+  #cart-sidebar{width:100vw;}
+  .products-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));}
+}
+@media(max-width:420px){
+  .modal-box{padding:1.4rem;}
+  .payment-opts{flex-direction:column;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo" onclick="showHome()">🛒 Ramesh Store</div>
+  <ul class="nav-links" id="navLinks">
+    <li><a onclick="showHome()">Home</a></li>
+    <li><a onclick="showHome();setTimeout(()=>document.getElementById('products').scrollIntoView({behavior:'smooth'}),100)">Products</a></li>
+    <li><a onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <button id="cart-btn" onclick="toggleCart()">🛍️ Cart <span id="cart-count">0</span></button>
+    <button class="hamburger" id="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hf"></div><div class="hf"></div><div class="hf"></div>
+  <div class="hero-content">
+    <div class="hero-tag">✨ Your Neighbourhood Store</div>
+    <h1 class="hero-title"><span>Ramesh</span> Store</h1>
+    <p class="hero-sub"><strong>Daily Need Hub</strong> — Grocery · Snacks · Stationery · Fancy</p>
+    <button class="btn-shop" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">
+      Shop Now &nbsp;→
+    </button>
+  </div>
+</section>
+
+<!-- SEARCH -->
+<div id="search-section">
+  <div class="search-wrap">
+    <input type="text" id="search-input" placeholder="Search products…" oninput="filterProducts()">
+    <button class="btn-search" onclick="filterProducts()">Search</button>
+  </div>
+</div>
+
+<!-- CATEGORIES -->
+<section id="products">
+  <div class="section-header reveal">
+    <h2>Our Categories</h2>
+    <p>Everything you need, right at your doorstep</p>
+    <div class="section-divider"></div>
+  </div>
+  <div class="category-grid reveal">
+    <div class="cat-card" onclick="openCategory('grocery')">
+      <div class="cat-img cat-grocery">🥦</div>
+      <span class="cat-badge">100 Items</span>
+      <div class="cat-body">
+        <h3>Grocery</h3>
+        <p>Fresh &amp; packed daily essentials</p>
+        <div class="cat-arrow">Browse →</div>
+      </div>
+    </div>
+    <div class="cat-card" onclick="openCategory('snacks')">
+      <div class="cat-img cat-snacks">🍿</div>
+      <span class="cat-badge">100 Items</span>
+      <div class="cat-body">
+        <h3>Snacks</h3>
+        <p>Chips, biscuits, chocolates &amp; more</p>
+        <div class="cat-arrow">Browse →</div>
+      </div>
+    </div>
+    <div class="cat-card" onclick="openCategory('stationery')">
+      <div class="cat-img cat-stationery">📐</div>
+      <span class="cat-badge">100 Items</span>
+      <div class="cat-body">
+        <h3>Stationery</h3>
+        <p>Pens, notebooks, art &amp; office</p>
+        <div class="cat-arrow">Browse →</div>
+      </div>
+    </div>
+    <div class="cat-card" onclick="openCategory('fancy')">
+      <div class="cat-img cat-fancy">🎁</div>
+      <span class="cat-badge">100 Items</span>
+      <div class="cat-body">
+        <h3>Fancy Items</h3>
+        <p>Gifts, décor &amp; lifestyle goodies</p>
+        <div class="cat-arrow">Browse →</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCT LIST -->
+<section id="product-list">
+  <div class="list-header">
+    <button class="back-btn" onclick="showHome()">← Back</button>
+    <div id="list-title"></div>
+    <div class="filter-wrap" id="filter-wrap"></div>
+  </div>
+  <div class="products-grid" id="products-grid"></div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-header reveal">
+    <h2>Contact Us</h2>
+    <p>We're here to help you 24/7</p>
+    <div class="section-divider"></div>
+  </div>
+  <div class="contact-grid reveal">
+    <div class="contact-info">
+      <h3>Get in Touch</h3>
+      <p>📍 Main Road, Virudhunagar, Tamil Nadu – 626 001</p>
+      <p>📞 +91 98765 43210</p>
+      <p>✉️ yogeswarir85@gmail.com</p>
+      <p>🕐 Mon – Sat : 8 AM – 9 PM</p>
+    </div>
+    <div>
+      <div class="form-group"><label>Your Name</label><input type="text" placeholder="Enter your name"></div>
+      <div class="form-group"><label>Message</label><textarea rows="4" placeholder="How can we help?"></textarea></div>
+      <button class="btn-primary" style="width:100%">Send Message ✉️</button>
+    </div>
+  </div>
+</section>
+
+<footer><strong>Ramesh Store</strong> – Daily Need Hub · Virudhunagar, Tamil Nadu · © 2025 All Rights Reserved</footer>
+
+<!-- OVERLAY -->
+<div id="overlay" onclick="closeAll()"></div>
+
+<!-- CART SIDEBAR -->
+<div id="cart-sidebar">
+  <div class="cart-head">
+    <h3>🛍️ Your Cart</h3>
+    <button class="close-btn" onclick="toggleCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cart-items-container"></div>
+  <div class="cart-footer">
+    <div class="cart-total"><span>Total</span><span id="cart-total-price">₹0</span></div>
+    <button class="checkout-btn" onclick="openCheckout()">Proceed to Checkout →</button>
+  </div>
+</div>
+
+<!-- CHECKOUT MODAL -->
+<div class="modal" id="checkout-modal">
+  <div class="modal-box">
+    <h2 class="modal-title">🛒 Checkout</h2>
+    <div class="form-group"><label>Full Name *</label><input type="text" id="c-name" placeholder="Your full name"></div>
+    <div class="form-group"><label>Phone *</label><input type="tel" id="c-phone" placeholder="+91 XXXXX XXXXX"></div>
+    <div class="form-group"><label>Email *</label><input type="email" id="c-email" placeholder="your@email.com"></div>
+    <div class="form-group"><label>Delivery Address *</label><textarea id="c-addr" rows="3" placeholder="House / Street, City, PIN Code"></textarea></div>
+    <div class="form-group">
+      <label>Payment Method</label>
+      <div class="payment-opts">
+        <div class="pay-opt selected" id="pay-cod" onclick="selectPay('cod')">💵 Cash on Delivery</div>
+        <div class="pay-opt" id="pay-online" onclick="selectPay('online')">📱 Online Payment</div>
+      </div>
+    </div>
+    <div id="online-pay-ui" style="display:none;">
+      <div class="form-group" style="margin-top:.7rem;"><label>UPI ID / Card Number</label><input type="text" placeholder="yourname@upi  or  Card No. (demo)"></div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-secondary" onclick="closeModal('checkout-modal')">Cancel</button>
+      <button class="btn-primary" onclick="placeOrder()">Place Order 🎉</button>
+    </div>
+  </div>
+</div>
+
+<!-- SUCCESS MODAL -->
+<div class="modal" id="success-modal">
+  <div class="modal-box" style="text-align:center;">
+    <div class="success-icon">🎉</div>
+    <h2 class="modal-title" style="text-align:center;">Order Successful!</h2>
+    <p style="color:var(--mid);font-size:.93rem;">Thank you for shopping at <strong>Ramesh Store</strong>.<br>Your order will be delivered soon.</p>
+    <div style="margin-top:1.6rem;padding:1.2rem;background:var(--soft);border-radius:12px;text-align:left;">
+      <h4 style="font-size:.88rem;color:var(--mid);margin-bottom:.5rem;text-align:center;">Rate Your Experience</h4>
+      <div class="stars" id="star-row">
+        <span class="star" data-i="1" onclick="rateStar(1)">★</span>
+        <span class="star" data-i="2" onclick="rateStar(2)">★</span>
+        <span class="star" data-i="3" onclick="rateStar(3)">★</span>
+        <span class="star" data-i="4" onclick="rateStar(4)">★</span>
+        <span class="star" data-i="5" onclick="rateStar(5)">★</span>
+      </div>
+      <div class="form-group"><label>Your Feedback</label><textarea id="feedback-text" rows="3" placeholder="Tell us about your shopping experience…"></textarea></div>
+      <button class="btn-primary" style="width:100%" onclick="submitFeedback()">Submit Feedback ✓</button>
+    </div>
+    <button class="btn-secondary" style="margin-top:.9rem;width:100%;" onclick="closeModal('success-modal')">Continue Shopping</button>
+  </div>
+</div>
+
+<!-- EMAIL POPUP -->
+<div id="email-popup">
+  <h4>📧 Order Confirmation Sent!</h4>
+  <p>Confirmation email sent to customer.<br>Order details forwarded to admin:<br><strong>yogeswarir85@gmail.com</strong></p>
+</div>
+
+<script>
+// ═══════════════ PRODUCT DATA ═══════════════
+const CATS = {
+  grocery:{label:'Grocery 🥦',subcats:{
+    'Rice & Grains':['Basmati Rice 1kg','Sona Masoori 1kg','Ponni Rice 5kg','Brown Rice 1kg','Wheat Flour 1kg','Atta Premium 5kg','Maida 1kg','Sooji/Rava 500g','Poha 500g','Millet Mix 500g'],
+    'Dal & Pulses':['Toor Dal 1kg','Moong Dal 500g','Chana Dal 1kg','Urad Dal 500g','Masoor Dal 1kg','Rajma 500g','Chickpeas 1kg','Green Peas 500g','Black Eyed Peas 500g','Moth Dal 500g'],
+    'Oils & Ghee':['Sunflower Oil 1L','Coconut Oil 500ml','Sesame Oil 500ml','Mustard Oil 1L','Groundnut Oil 1L','Olive Oil 250ml','Cow Ghee 500g','Buffalo Ghee 200g','Vanaspati 500g','Rice Bran Oil 1L'],
+    'Spices':['Red Chilli Powder 200g','Turmeric Powder 100g','Coriander Powder 200g','Cumin Powder 100g','Garam Masala 100g','Pepper Powder 50g','Cardamom 50g','Cloves 25g','Cinnamon Sticks 50g','Bay Leaves 20g'],
+    'Salt & Sugar':['Iodized Salt 1kg','Rock Salt 500g','Sea Salt 200g','White Sugar 1kg','Jaggery 500g','Palm Sugar 200g','Brown Sugar 500g','Powdered Sugar 200g','Stevia Powder 50g','Coconut Sugar 200g'],
+    'Tea & Coffee':['Tata Tea 250g','Red Label Tea 500g','Green Tea 100 bags','Bru Coffee 200g','Nescafé Instant 100g','Filter Coffee 200g','Masala Chai Mix 100g','Chamomile Tea 20 bags','Jasmine Tea 50g','Elaichi Tea 250g'],
+    'Dry Fruits':['Almonds 250g','Cashews 250g','Raisins 200g','Walnuts 250g','Pistachios 100g','Dates 500g','Dried Figs 200g','Apricots 200g','Mixed Dry Fruits 500g','Roasted Peanuts 500g'],
+    'Dairy':['Full Cream Milk 1L','Toned Milk 500ml','Paneer 200g','Curd 400g','Butter 100g','Cheese Slices 200g','Amul Butter 500g','Skimmed Milk 1L','Condensed Milk 400g','Fresh Cream 200ml'],
+    'Noodles & Pasta':['Maggi 2-Min Noodles','Top Ramen Masala','Yippee Noodles','Atta Noodles Pack','Rice Noodles 200g','Macaroni 500g','Spaghetti 500g','Penne Pasta 500g','Hakka Noodles Pack','Vermicelli 200g'],
+    'Canned & Sauces':['Canned Rajma 400g','Canned Chickpeas 400g','Canned Tomato 400g','Tomato Paste 200g','Green Chutney Paste','Tamarind Paste 200g','Coconut Milk 400ml','Sweet Corn Can 340g','Mushroom Can 200g','Mixed Veg Can 400g']
+  }},
+  snacks:{label:'Snacks 🍿',subcats:{
+    'Chips & Crisps':["Lay's Classic Salted","Lay's Magic Masala","Kurkure Masala Munch","Bingo Original Style","Pringles Sour Cream","Haldiram Aloo Bhujia","Too Yumm! Multigrain","Doritos Nacho Cheese","Uncle Chipps Spicy","Parle Wafers Chilli"],
+    'Biscuits':['Parle-G Original 200g','Oreo Chocolate 120g','Good Day Butter 100g','Marie Gold 250g','Monaco Classic 200g','Bourbon Cream 100g','Hide & Seek Choco 100g','Jim Jam Biscuit 150g','Krackjack Salted 200g','Digestive Marie 250g'],
+    'Chocolates':['Dairy Milk Silk 60g','KitKat 4-Finger 40g','5-Star Crunchy 50g','Munch Bar 35g','Perk Chocolate 30g','Milkybar 30g','Bounty Bar 57g','Snickers 50g','Twix Caramel 50g','Toblerone 100g'],
+    'Namkeen':['Haldiram Mixture 200g','Bikaneri Bhujia 200g','Khatta Meetha Mix 200g','Aloo Chakli 200g','Farsan Mixture 200g','Roasted Chana 200g','Peanut Masala 200g','Fine Sev 200g','Murukku 200g','Baked Chakli 150g'],
+    'Popcorn':['Act II Butter Popcorn','Jolly Time Kettlecorn','Classic Popcorn 50g','Microwave Butter Pop','Caramel Popcorn 100g','Cheese Popcorn 80g','Masala Popcorn 80g','Homestyle Popcorn','White Cheddar Pop 90g','Movie Night Mix 100g'],
+    'Health Snacks':['Muesli Honey Bar','Oat Granola Bar 40g','Nut Mix Energy Bar','Almond Crunch Bar 35g','Protein Cracker 100g','Brown Rice Cakes 80g','Multigrain Crackers 100g','Roasted Seeds Mix 100g','Trail Mix 200g','Quinoa Puffs 80g'],
+    'Indian Sweets':['Kaju Katli 200g','Mysore Pak 200g','Besan Ladoo 200g','Gulab Jamun 200g','Rasgulla Can 500g','Assorted Barfi 200g','Gajar Halwa 200g','Milk Peda 150g','Sandesh 200g','Jalebi Mix 200g'],
+    'Drinks & Juices':['Frooti Mango 200ml','Maaza Mango 250ml','Minute Maid Orange 250ml','Real Guava 200ml','Paper Boat Aam Panna','Tropicana Apple 200ml','Minute Maid Nimbu 200ml','Rasna Orange Pack','Tang Mango Sachet','Bournvita 500g'],
+    'Papad & Fryums':['Lijjat Urad Papad 200g','Lijjat Masala Papad','Appalam Pack 100g','Mini Papad 100g','Fryums Wheels 100g','Star Fryums 100g','Pellets Masala 100g','Papad Roll 100g','Crispy Fryums 100g','Ring Fryums 100g'],
+    'Instant Foods':['Ready Upma Mix 200g','Poha Mix 200g','Idli Mix 500g','Dosa Batter 1kg','Rava Idli Mix 200g','Sambar Mix 100g','Instant Biryani 250g','Khichdi Mix 200g','Pongal Mix 200g','Suji Halwa Mix 200g']
+  }},
+  stationery:{label:'Stationery 📐',subcats:{
+    'Pens & Writing':['Reynolds Ball Pen Blue','Cello Gripper Blue','Pilot G-2 Gel Pen','Parker Ball Pen Black','Flair Writo-Meter','Classmate Gel Pen Set','Luxor Ball Pen Pack','Uni-Ball Pen Black','Camlin Sketch Pen 12','Staedtler Pen Set 10'],
+    'Pencils':['Nataraj HB Pencil Box','Apsara Platinum HB 10','Staedtler 2B Pack 6','Camlin Drawing Pencil','Nataraj Charcoal 6','Apsara Color Pencil 12','Faber-Castell 24 Col','Camel Oil Pastel 25','Camel Wax Crayon 16','Kokuyo Mechanical Pen'],
+    'Notebooks':['Classmate Single Line A4','Navneet Notebook 200pg','Long Book 100pg','Short Note Book 50pg','Spiral Notebook A5','Hardbound Diary A4','Mini Notebook 80pg','Graph Book A4 80pg','Drawing Book A3 20pg','Ruled Music Notebook'],
+    'Office Supplies':['Scotch Tape 1-inch','Double Sided Tape Roll','Stapler Pin Box 1000','Stapler Machine Mini','Paper Clip Box 100pc','Binder Clip Small 12','Rubber Band Box 100g','Highlighter 4-Color Set','Whiteboard Marker 4pc','Permanent Marker Black'],
+    'Geometry':['Geometry Box Classic','Compass Set 6pc Metal','Scale 30cm Plastic','Triangle Set 45+60','Protractor 180° Clear','Scale 15cm Steel','T-Square Ruler 45cm','French Curve Set 3pc','Divider Compass Steel','Drawing Instruments Set'],
+    'Paper & Chart':['A4 Paper 500 sheets','A4 Colored Paper 50pc','Chart Paper White 10pc','Craft Paper Brown 50pc','Tracing Paper A4 20pc','Carbon Paper Blue 10pc','Origami Paper 100pc','Scrapbook A3 40pg','Manila Sheet 10pc','Butter Paper 30pc'],
+    'Files & Folders':['Plastic Clip File A4','Spring Clip File Blue','Lever Arch File A4','Document Envelope 10pc','Transparent Sheet Cover','Index Tab Dividers 10','Presentation Folder A4','Report Cover Clear A4','Polybag Zipper A4 10pc','Manila Folder 10pc'],
+    'Art Supplies':['Camel Poster Color 12','Acrylic Color Set 12','Fabric Color 6 Shades','Watercolor Set 24','Brush Set 7pc','Plastic Palette 12 well','Canvas Sheet A4','Mini Wooden Easel','Craft Glue 200g','Fevicol MR 100g'],
+    'Exam Stationery':['Answer Sheet Pack 10','OMR Sheet Pack 20','Calculator Basic 12-digit','Log Table Book','Exam Clipboard Board','Pen Stand Metal','Pencil Case Zipper','Sharpener 2-hole Metal','Dust-Free Eraser','Correction Fluid 15ml'],
+    'Labels & Tape':['Self Adhesive Labels A4','Dot Stickers Coloured','Name Sticker Pack 100','Price Tag Stickers Roll','Neon Star Stickers','Return Address Labels','File Label White 50pc','Packaging Tape 2-in','Bubble Wrap Roll 1m','Courier Bag 10 pack']
+  }},
+  fancy:{label:'Fancy Items 🎁',subcats:{
+    'Gift Items':['Birthday Gift Box','Wedding Return Gift','Gift Hamper Basket','Luxury Soap Gift Set','Candle Gift Set 3pc','Handmade Chocolate Box','Potpourri Fragrance Bag','Dried Flower Bouquet','Wooden Photo Frame 5x7','Souvenir Keychain Set'],
+    'Home Décor':['Artificial Flowers Bunch','Wicker Basket Small','Ceramic Vase White','Wooden Photo Frame 6x8','Dream Catcher Medium','Modern Wall Clock','Mini Succulent Plant','Terracotta Pot Small','Hanging Macramé Décor','Bedside Table Lamp'],
+    'Jewellery':['Kundan Necklace Set','Gold Jhumka Earrings','Oxidised Bangles Set 6','Stone Bead Bracelet','Layered Chain Necklace','Gold Tone Nose Ring','Hair Clip Set 6pc','Silver Tone Anklet','Ring Set 5pc Boho','Maang Tikka Classic'],
+    'Hair Accessories':['Scrunchie Set 5pc','Velvet Headband Wide','Claw Clip Set 3pc','Satin Hair Ribbon 1m','Bobby Pin Set 12pc','Butterfly Hair Clip 6pc','Banana Clip Plastic','Boho Floral Headband','Elastic Hair Tie 10pc','French Barrette Set 4pc'],
+    'Bags & Pouches':['Jute Tote Bag Printed','Embroidered Sling Bag','Floral Zipper Pouch','Canvas Makeup Bag','Potli Bag Fancy Silk','Drawstring Bag Cotton','Mini Boho Backpack','Glitter Evening Clutch','Bangles Box Storage','Jewellery Organiser Roll'],
+    'Candles & Aroma':['Soy Wax Candle Lavender','Rose Pillar Candle','Scented Tea Light 12pc','Jasmine Dhoop Sticks','Sandalwood Incense Sticks','Aroma Diffuser Oil 30ml','Reed Diffuser Set','Wax Melt Cubes 8pc','Beeswax Candle Pair','Citronella Outdoor Candle'],
+    'Fancy Stationery':['Washi Tape Set 10pc','Bullet Journal A5','Planner Diary 2025','Floral Sticky Note Set','Glitter Pen Set 6pc','Alphabet Stamp Set','Wax Seal Starter Kit','Letter Writing Set','Kraft Envelope Set 20','Calligraphy Starter Kit'],
+    'Festive Items':['Diwali Diya Set 6pc','Rangoli Color Pack 12','Ethnic Door Toran 1m','Brass Pooja Thali Set','Ganesha Idol Small Brass','Artificial Flower Garland 2m','Fancy Rakhi with Box','Holi Color Powder 4-pack','Christmas Ornament Set 6','Eid Crescent Decoration'],
+    'Toys & Novelty':['Fidget Cube Stress Relief','Pop It Silicone Big','Magnetic Ball Set 216','Rubik\'s Cube 3x3 Speed','Glitter Slime Kit 3-pack','Mini Jigsaw Puzzle 150pc','UNO Card Game','Professional Yo-Yo','Slinky Spring Classic','Magnetic Drawing Board Kids'],
+    'Personal Care Fancy':['Loofah Bath Sponge Oval','Bath Bomb Gift Set 4pc','Lavender Foot Scrub 200g','Rose Sheet Face Mask 5pc','Aloe Vera Gel 200g','Vitamin C Serum Mini 15ml','Lip Balm Gift Set 3pc','Mini Perfume Trio Set','Hand Cream Gift Tube','Silk Sleep Eye Mask']
+  }}
+};
+
+// Prices (deterministic by index)
+const BASE_PRICES = {grocery:[45,55,120,89,65,199,85,72,38,48],snacks:[20,25,40,35,18,22,45,30,15,55],stationery:[12,15,85,25,18,8,45,35,55,22],fancy:[120,250,180,350,75,45,90,160,30,200]};
+
+function buildProducts(catKey){
+  const cat = CATS[catKey];
+  const priceBase = BASE_PRICES[catKey];
+  const products = [];
+  let idx = 0;
+  Object.entries(cat.subcats).forEach(([sub,items])=>{
+    items.forEach((name,i)=>{
+      const price = priceBase[i] + Math.floor(idx*1.3)%80;
+      products.push({id:`${catKey}_${idx}`,name,subcat:sub,price,catKey});
+      idx++;
+    });
+  });
+  return products;
+}
+
+// Stock
+function getStock(id){const s=localStorage.getItem('stock_'+id);return s===null?50:parseInt(s);}
+function setStock(id,v){localStorage.setItem('stock_'+id,String(v));}
+
+// Cart
+function getCart(){return JSON.parse(localStorage.getItem('rs_cart')||'[]');}
+function saveCart(c){localStorage.setItem('rs_cart',JSON.stringify(c));}
+
+// State
+let currentCatKey=null,currentFilter='all',currentProducts=[];
+
+// ─── VIEWS ───
+function showHome(){
+  document.getElementById('product-list').style.display='none';
+  document.getElementById('products').style.display='block';
+  document.getElementById('search-section').style.display='none';
+  currentCatKey=null;
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function openCategory(catKey){
+  currentCatKey=catKey;currentFilter='all';
+  currentProducts=buildProducts(catKey);
+  document.getElementById('products').style.display='none';
+  document.getElementById('product-list').style.display='block';
+  document.getElementById('search-section').style.display='block';
+  document.getElementById('search-input').value='';
+  document.getElementById('list-title').textContent=CATS[catKey].label;
+  // filters
+  const fw=document.getElementById('filter-wrap');
+  fw.innerHTML='<button class="filter-btn active" onclick="setFilter(\'all\',this)">All</button>';
+  Object.keys(CATS[catKey].subcats).forEach(sub=>{
+    const b=document.createElement('button');
+    b.className='filter-btn';b.textContent=sub;
+    b.onclick=function(){setFilter(sub,this);};
+    fw.appendChild(b);
+  });
+  renderProducts();
+  document.getElementById('product-list').scrollIntoView({behavior:'smooth'});
+}
+
+function setFilter(sub,btn){
+  currentFilter=sub;
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderProducts();
+}
+
+function filterProducts(){renderProducts();}
+
+function renderProducts(){
+  const q=(document.getElementById('search-input').value||'').toLowerCase();
+  const grid=document.getElementById('products-grid');
+  grid.innerHTML='';
+  const list=currentProducts.filter(p=>{
+    const ms=currentFilter==='all'||p.subcat===currentFilter;
+    const mq=!q||p.name.toLowerCase().includes(q)||p.subcat.toLowerCase().includes(q);
+    return ms&&mq;
+  });
+  if(!list.length){grid.innerHTML='<p style="color:var(--light);padding:2rem;grid-column:1/-1;">No products found.</p>';return;}
+  list.forEach(p=>{
+    const stock=getStock(p.id);
+    let sl,sc,dis='';
+    if(stock===0){sl='Sold Out';sc='sold-out';dis='disabled';}
+    else if(stock<5){sl=`Only few left (${stock})`;sc='few-left';}
+    else{sl=`In Stock`;sc='in-stock';}
+    const card=document.createElement('div');
+    card.className='prod-card';
+    card.innerHTML=`
+      <div class="prod-name">${escHtml(p.name)}</div>
+      <div class="prod-sub">${escHtml(p.subcat)}</div>
+      <div class="prod-price">₹${p.price}</div>
+      <span class="prod-stock ${sc}">${sl}</span>
+      <button class="add-cart-btn" ${dis} data-id="${p.id}" data-name="${escAttr(p.name)}" data-price="${p.price}">Add to Cart</button>
+    `;
+    card.querySelector('.add-cart-btn').addEventListener('click',function(){
+      if(this.disabled)return;
+      addToCart(p.id,p.name,p.price,this);
+    });
+    grid.appendChild(card);
+  });
+}
+
+function escHtml(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function escAttr(s){return s.replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
+
+// ─── CART ───
+function addToCart(id,name,price,btn){
+  let cart=getCart();
+  const stock=getStock(id);
+  if(stock<=0){alert('Out of stock!');return;}
+  const idx=cart.findIndex(i=>i.id===id);
+  const inCart=idx>=0?cart[idx].qty:0;
+  if(inCart>=stock){alert('No more stock available!');return;}
+  if(idx>=0){cart[idx].qty++;}
+  else{cart.push({id,name,price,qty:1});}
+  saveCart(cart);updateCartUI();
+  if(btn){const orig=btn.textContent;btn.textContent='✓ Added!';setTimeout(()=>{btn.textContent=orig;},800);}
+}
+
+function updateCartUI(){
+  const cart=getCart();
+  const total=cart.reduce((s,i)=>s+i.price*i.qty,0);
+  const count=cart.reduce((s,i)=>s+i.qty,0);
+  document.getElementById('cart-count').textContent=count;
+  document.getElementById('cart-total-price').textContent='₹'+total.toLocaleString('en-IN');
+  const con=document.getElementById('cart-items-container');
+  if(!cart.length){con.innerHTML='<div class="empty-cart">🛒<br><br>Your cart is empty</div>';return;}
+  con.innerHTML=cart.map(it=>`
+    <div class="cart-item">
+      <div class="cart-item-info">
+        <div class="cart-item-name">${escHtml(it.name)}</div>
+        <div class="cart-item-price">₹${it.price} × ${it.qty} = ₹${(it.price*it.qty).toLocaleString('en-IN')}</div>
+        <div class="qty-ctrl">
+          <button class="qty-btn" onclick="changeQty('${it.id}',-1)">−</button>
+          <span class="qty-val">${it.qty}</span>
+          <button class="qty-btn" onclick="changeQty('${it.id}',1)">+</button>
+        </div>
+      </div>
+      <button class="remove-item" onclick="removeItem('${it.id}')" title="Remove">🗑</button>
+    </div>
+  `).join('');
+}
+
+function changeQty(id,d){
+  let cart=getCart();
+  const i=cart.findIndex(x=>x.id===id);
+  if(i<0)return;
+  cart[i].qty+=d;
+  if(cart[i].qty<=0){cart.splice(i,1);}
+  else{const s=getStock(id);if(cart[i].qty>s)cart[i].qty=s;}
+  saveCart(cart);updateCartUI();
+}
+
+function removeItem(id){saveCart(getCart().filter(i=>i.id!==id));updateCartUI();}
+
+function toggleCart(){
+  document.getElementById('cart-sidebar').classList.toggle('open');
+  document.getElementById('overlay').classList.toggle('show');
+}
+function closeAll(){
+  document.getElementById('cart-sidebar').classList.remove('open');
+  document.getElementById('overlay').classList.remove('show');
+}
+
+// ─── CHECKOUT ───
+let selPay='cod';
+function selectPay(m){
+  selPay=m;
+  document.getElementById('pay-cod').classList.toggle('selected',m==='cod');
+  document.getElementById('pay-online').classList.toggle('selected',m==='online');
+  document.getElementById('online-pay-ui').style.display=m==='online'?'block':'none';
+}
+
+function openCheckout(){
+  if(!getCart().length){alert('Your cart is empty!');return;}
+  closeAll();openModal('checkout-modal');
+}
+
+function placeOrder(){
+  const n=document.getElementById('c-name').value.trim();
+  const p=document.getElementById('c-phone').value.trim();
+  const e=document.getElementById('c-email').value.trim();
+  const a=document.getElementById('c-addr').value.trim();
+  if(!n||!p||!e||!a){alert('Please fill all required fields marked with *.');return;}
+  // reduce stock
+  getCart().forEach(it=>{setStock(it.id,Math.max(0,getStock(it.id)-it.qty));});
+  saveCart([]);updateCartUI();
+  closeModal('checkout-modal');
+  openModal('success-modal');
+  showEmailPopup();
+  if(currentCatKey)renderProducts();
+}
+
+// ─── MODALS ───
+function openModal(id){document.getElementById(id).classList.add('show');}
+function closeModal(id){document.getElementById(id).classList.remove('show');}
+
+// ─── FEEDBACK ───
+let selRating=0;
+function rateStar(n){
+  selRating=n;
+  document.querySelectorAll('#star-row .star').forEach((s,i)=>{s.classList.toggle('active',i<n);});
+}
+function submitFeedback(){
+  if(!selRating){alert('Please select a star rating first!');return;}
+  alert(`Thank you for your ${selRating}-star rating! ⭐\nYour feedback means a lot to Ramesh Store.`);
+  closeModal('success-modal');
+  selRating=0;
+  document.querySelectorAll('#star-row .star').forEach(s=>s.classList.remove('active'));
+  document.getElementById('feedback-text').value='';
+}
+
+// ─── EMAIL POPUP ───
+function showEmailPopup(){
+  const p=document.getElementById('email-popup');
+  p.classList.add('show');
+  setTimeout(()=>p.classList.remove('show'),5500);
+}
+
+// ─── HAMBURGER ───
+function toggleMenu(){document.getElementById('navbar').classList.toggle('menu-open');}
+
+// ─── SCROLL REVEAL ───
+new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});
+},{threshold:.12}).observe && document.querySelectorAll('.reveal').forEach(el=>{
+  new IntersectionObserver((en)=>{en.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});},{threshold:.12}).observe(el);
+});
+
+// init
+updateCartUI();
+</script>
+</body>
+</html>
